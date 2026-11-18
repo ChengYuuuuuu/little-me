@@ -5,3 +5,6 @@ __pycache__/
 data/.weather_cache*
 data/bonsai.db*
 outputs/*.png
+.vendor/
+sensors/esp32/build/
+sensors/esp32/sdkconfig

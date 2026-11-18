@@ -1,0 +1,11 @@
+idf_component_register(
+    SRCS 
+    "i2c_bsp.cpp" 
+    "display_bsp.cpp" 
+    PRIV_REQUIRES 
+    driver
+    pmicpower
+    esp_lcd_sh8601
+    esp_timer
+    INCLUDE_DIRS 
+    "./")

@@ -73,6 +73,14 @@ All values are clamped to 0–1. These bounds and weights are visual-design choi
 The SDK client follows Open-Meteo's recommended `requests-cache` plus `retry-requests` setup. Forecast cache
 entries expire after 15 minutes; archive requests cache indefinitely. No TouchDesigner integration is included.
 
+## ESP32-C6 onboard audio
+
+The hardware phase lives separately under `sensors/esp32/` and targets the Waveshare
+ESP32-C6-Touch-AMOLED-2.16 with ESP-IDF v5.5.2. See `sensors/esp32/HARDWARE.md` for the
+source-verified pin map and `sensors/esp32/README.md` for build, flash, COM-port and
+Python receiver instructions. Sensor samples use the dedicated `audio_features` table;
+the weather tables and cloud collector are unchanged.
+
 ## Automated cloud collection (GitHub Actions + Supabase)
 
 Cloud mode is optional. Local SQLite remains the default; no credentials are stored in this repository.
