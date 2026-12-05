@@ -1,0 +1,10 @@
+feature,source,calculation,unit,time_scale,data_quality_requirement,potential_application
+temperature_6h_ema,Weather,Causal EMA of hourly temperature,°C,6 h,Complete hourly coverage,Slow appearance
+rainfall_24h,Weather,Rolling 24 h precipitation sum,mm,24 h,Complete hourly coverage,Environmental response
+heart_rate_5min_weighted,Heart rate,Zero-order hold capped at 600 s,bpm,5 min,Coverage reported; no long gaps,Dynamic motion candidate
+heart_rate_relative_baseline,Heart rate,Weighted HR minus personal hourly baseline,bpm,5 min,Adequate hour-of-day coverage,Relative dynamic input
+main_sleep_duration,Sleep,Longest session per local wake date,min,daily,Session present,Slow growth state
+sleep_timing_deviation,Sleep,Unwrapped onset/wake deviation from median,h,daily,Valid local timestamps,Rhythm state
+audio_rms_ema,Audio,Time-aware causal EMA of RMS,full-scale ratio,τ=0.5 s,Continuous segment,Smooth immediate input
+audio_peak_raw,Audio,Unfiltered maximum PCM ratio,full-scale ratio,~105 ms,No saturation,Fast response
+segmented_event_count,Audio,Debounced adaptive-hysteresis events,count,minute/session,Requires labelled validation,Activity candidate

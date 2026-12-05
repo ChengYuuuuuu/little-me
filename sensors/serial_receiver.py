@@ -15,6 +15,7 @@ import config
 
 LOG = logging.getLogger("digital_bonsai.serial")
 PREFIX = "DBONSAI_JSON:"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 SENSOR_SCHEMA = """
 CREATE TABLE IF NOT EXISTS audio_features (
@@ -37,10 +38,20 @@ CREATE INDEX IF NOT EXISTS idx_audio_received ON audio_features(received_at_utc)
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
-def connect_sensor_db(path=config.DB_PATH):
-    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+def resolve_db_path(path=None) -> Path:
+    """Resolve relative overrides against the project, never the launch cwd."""
+    candidate = Path(path if path is not None else config.DB_PATH).expanduser()
+    if not candidate.is_absolute():
+        candidate = PROJECT_ROOT / candidate
+    return candidate.resolve()
+
+def connect_sensor_db(path=None):
+    path = resolve_db_path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(path, timeout=30)
     db.executescript(SENSOR_SCHEMA)
+    db.commit()
+    LOG.info("SQLite ready: %s", path)
     return db
 
 def parse_telemetry(line: str) -> dict:
@@ -82,23 +93,25 @@ def choose_port(requested: str | None = None) -> str:
     if requested:
         return requested
     ports = available_ports()
-    likely = [p for p in ports if "USB" in (p.description or "").upper() or p.vid is not None]
+    espressif = [p for p in ports if p.vid == 0x303A]
+    likely = espressif or [p for p in ports if "USB" in (p.description or "").upper() or p.vid is not None]
     choices = likely or ports
     if len(choices) == 1:
         return choices[0].device
     shown = ", ".join(f"{p.device} ({p.description})" for p in ports) or "none"
     raise RuntimeError(f"could not select one COM port; available: {shown}. Pass --port COMx")
 
-def monitor(port=None, baud=115200, db_path=config.DB_PATH, reconnect_seconds=2.0, live=True):
+def monitor(port=None, baud=115200, db_path=None, reconnect_seconds=2.0, live=True):
     import serial
     db = connect_sensor_db(db_path)
     try:
         while True:
-            selected = choose_port(port)
-            session = str(uuid.uuid4())
             try:
+                selected = choose_port(port)
+                session = str(uuid.uuid4())
                 LOG.info("Opening %s at %d baud (session %s)", selected, baud, session)
                 with serial.Serial(selected, baud, timeout=1) as stream:
+                    LOG.info("Connected to %s; waiting for %s telemetry", selected, PREFIX)
                     while True:
                         raw = stream.readline()
                         if not raw:
@@ -109,14 +122,16 @@ def monitor(port=None, baud=115200, db_path=config.DB_PATH, reconnect_seconds=2.
                             continue
                         try:
                             data = parse_telemetry(line)
-                            store_audio(db, data, session)
+                            inserted = store_audio(db, data, session, device_id=f"esp32c6:{selected}")
+                            if not inserted:
+                                LOG.warning("Ignored duplicate seq=%d in session %s", data["seq"], session)
                             if live:
                                 print(f"seq={data['seq']:>8} rms={data['rms']:.3f} peak={data['peak']:.3f} "
                                       f"intensity={data['intensity']:.3f} variation={data['variation']:.3f} event={data['event']}")
                         except (ValueError, json.JSONDecodeError) as exc:
                             LOG.warning("Dropped invalid telemetry: %s (%s)", line, exc)
-            except (serial.SerialException, OSError) as exc:
-                LOG.warning("Serial disconnected: %s; retrying in %.1fs", exc, reconnect_seconds)
+            except (serial.SerialException, OSError, RuntimeError) as exc:
+                LOG.warning("Serial unavailable: %s; rescanning in %.1fs", exc, reconnect_seconds)
                 time.sleep(reconnect_seconds)
     except KeyboardInterrupt:
         LOG.info("Stopped")
@@ -127,7 +142,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", help="Windows COM port; auto-detected when exactly one candidate exists")
     parser.add_argument("--baud", type=int, default=115200)
-    parser.add_argument("--db", default=str(config.DB_PATH))
+    parser.add_argument("--db", help=f"SQLite path (relative paths are based at {PROJECT_ROOT})")
     parser.add_argument("--quiet", action="store_true", help="Store without the live one-line monitor")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")

@@ -1,0 +1,29 @@
+{
+  "weather": {
+    "temp_acf24": 0.5225328304530252,
+    "temp_period": 180.0
+  },
+  "heart": {
+    "records": 2776,
+    "mad5": 0.030916257623084913,
+    "coverage": 0.5125925925925926,
+    "nov21": 561
+  },
+  "sleep": {
+    "mean": 6.471111111111111,
+    "range": 5.116666666666666,
+    "napdays": 4
+  },
+  "audio": {
+    "median_ms": 105.0,
+    "rate": 9.523809523809524,
+    "events": 5494,
+    "segmented": 617,
+    "firmware_segmented": 175,
+    "saturation": 12,
+    "best": "rms_median3",
+    "best_reduction": 18.183513919240223,
+    "best_retention": 0.7342150452413976,
+    "best_shift": 0.105
+  }
+}

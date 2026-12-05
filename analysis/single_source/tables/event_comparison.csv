@@ -1,0 +1,5 @@
+method,active_windows,active_window_percent,segmented_events,on_windows,off_windows,merge_gap_seconds,labels_available
+firmware,785,2.106364709670495,175,2,3,0.5,False
+fixed_peak_0.015,672,1.8031555221637865,134,2,3,0.5,False
+adaptive_rms_4x_p20,4350,11.672212085435225,644,2,3,0.5,False
+adaptive_hysteresis,4595,12.329612536224106,617,2,3,0.5,False

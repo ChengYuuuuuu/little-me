@@ -22,9 +22,10 @@
 #define WINDOW_MS 100
 #define FRAMES_PER_WINDOW ((SAMPLE_RATE_HZ * WINDOW_MS) / 1000)
 #define SAMPLE_COUNT (FRAMES_PER_WINDOW * CHANNELS)
-#define NOISE_FLOOR 0.008f
-#define EVENT_THRESHOLD 0.35f
-#define EVENT_VARIATION_THRESHOLD 0.18f
+#define NOISE_FLOOR 0.0005f
+#define INTENSITY_CEILING 0.0200f
+#define EVENT_THRESHOLD 0.015f
+#define EVENT_VARIATION_THRESHOLD 0.20f
 
 static const char *TAG = "bonsai_audio";
 
@@ -102,7 +103,11 @@ static void audio_task(void *arg)
         audio_snapshot_t snapshot = {};
         snapshot.rms = clamp01((float)(sqrt(squares / SAMPLE_COUNT) / 32768.0));
         snapshot.peak = clamp01((float)peak_raw / 32768.0f);
-        snapshot.intensity = clamp01((snapshot.rms - NOISE_FLOOR) / (1.0f - NOISE_FLOOR));
+        /* RMS and peak remain full-scale PCM ratios.  Intensity maps the useful
+         * measured microphone range so ordinary nearby sound is not rounded to
+         * zero merely because it is far below digital clipping. */
+        snapshot.intensity = clamp01((snapshot.rms - NOISE_FLOOR) /
+                                     (INTENSITY_CEILING - NOISE_FLOOR));
         snapshot.variation = clamp01(fabsf(snapshot.intensity - previous_intensity));
         snapshot.event = snapshot.peak >= EVENT_THRESHOLD ||
                          snapshot.variation >= EVENT_VARIATION_THRESHOLD;

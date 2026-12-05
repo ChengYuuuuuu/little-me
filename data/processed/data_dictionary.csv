@@ -1,0 +1,152 @@
+dataset,field_name,data_type,unit,source,time_resolution,processing_method
+audio_100ms,id,int64,none,ESP32-C6 firmware / audio_features,nominal 100 ms,Preserved source field
+audio_100ms,device_timestamp_utc_estimated,str,ISO-8601 timestamp,ESP32-C6 firmware / audio_features,nominal 100 ms,Preserved source field
+audio_100ms,timestamp_local,str,ISO-8601 timestamp,ESP32-C6 firmware / audio_features,nominal 100 ms,Preserved source field
+audio_100ms,received_at_utc,str,ISO-8601 timestamp,ESP32-C6 firmware / audio_features,nominal 100 ms,Preserved source field
+audio_100ms,received_at_local,str,ISO-8601 timestamp,ESP32-C6 firmware / audio_features,nominal 100 ms,Preserved source field
+audio_100ms,receive_offset_ms,float64,none,ESP32-C6 firmware / audio_features,nominal 100 ms,Preserved source field
+audio_100ms,session_id,str,none,ESP32-C6 firmware / audio_features,nominal 100 ms,Preserved source field
+audio_100ms,segment_id,int64,none,ESP32-C6 firmware / audio_features,nominal 100 ms,New segment on seq discontinuity or uptime gap >250 ms
+audio_100ms,device_id,str,none,ESP32-C6 firmware / audio_features,nominal 100 ms,Preserved source field
+audio_100ms,seq,int64,none,ESP32-C6 firmware / audio_features,nominal 100 ms,Preserved source field
+audio_100ms,uptime_ms,int64,ms,ESP32-C6 firmware / audio_features,nominal 100 ms,Preserved source field
+audio_100ms,rms,float64,full-scale PCM ratio,ESP32-C6 firmware / audio_features,nominal 100 ms,sqrt(mean(sample^2))/32768 per 100 ms; aggregate sqrt(mean(RMS^2))
+audio_100ms,peak,float64,full-scale PCM ratio,ESP32-C6 firmware / audio_features,nominal 100 ms,max(abs(sample))/32768 per 100 ms; aggregate maximum
+audio_100ms,intensity,float64,0-1 calibrated ratio,ESP32-C6 firmware / audio_features,nominal 100 ms,clamp((RMS-0.0005)/(0.0200-0.0005)); aggregate mean
+audio_100ms,variation,float64,0-1 ratio,ESP32-C6 firmware / audio_features,nominal 100 ms,abs(current intensity-previous intensity); aggregate mean
+audio_100ms,event,int64,none,ESP32-C6 firmware / audio_features,nominal 100 ms,peak>=0.015 or variation>=0.20; aggregate active-window count
+audio_100ms,seq_gap,float64,none,ESP32-C6 firmware / audio_features,nominal 100 ms,Preserved source field
+audio_100ms,uptime_gap_ms,float64,none,ESP32-C6 firmware / audio_features,nominal 100 ms,Preserved source field
+audio_100ms,segment_break,bool,none,ESP32-C6 firmware / audio_features,nominal 100 ms,Preserved source field
+audio_100ms,nominal_sample_duration_seconds,float64,s,ESP32-C6 firmware / audio_features,nominal 100 ms,Preserved source field
+audio_1min,session_id,str,none,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1min,segment_id,int64,none,Derived from audio_100ms within continuous segments,1 minute,New segment on seq discontinuity or uptime gap >250 ms
+audio_1min,period_start_utc,str,ISO-8601 timestamp,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1min,rms_mean_square,float64,full-scale PCM ratio,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1min,peak_max,float64,full-scale PCM ratio,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1min,intensity_mean,float64,0-1 calibrated ratio,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1min,variation_mean,float64,0-1 ratio,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1min,event_active_window_count,int64,count,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1min,sample_count,int64,count,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1min,first_seq,int64,none,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1min,last_seq,int64,none,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1min,first_uptime_ms,int64,ms,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1min,last_uptime_ms,int64,ms,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1min,period_end_utc,str,ISO-8601 timestamp,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1min,period_start_local,str,ISO-8601 timestamp,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1min,coverage,float64,proportion,Derived from audio_100ms within continuous segments,1 minute,"sample_count*0.1/window duration, capped at 1"
+audio_1min,quality_flag,str,none,Derived from audio_100ms within continuous segments,1 minute,Derived aggregation; see data_quality_report.json rules
+audio_1s,session_id,str,none,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+audio_1s,segment_id,int64,none,Derived from audio_100ms within continuous segments,1 second,New segment on seq discontinuity or uptime gap >250 ms
+audio_1s,period_start_utc,str,ISO-8601 timestamp,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+audio_1s,rms_mean_square,float64,full-scale PCM ratio,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+audio_1s,peak_max,float64,full-scale PCM ratio,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+audio_1s,intensity_mean,float64,0-1 calibrated ratio,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+audio_1s,variation_mean,float64,0-1 ratio,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+audio_1s,event_active_window_count,int64,count,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+audio_1s,sample_count,int64,count,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+audio_1s,first_seq,int64,none,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+audio_1s,last_seq,int64,none,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+audio_1s,first_uptime_ms,int64,ms,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+audio_1s,last_uptime_ms,int64,ms,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+audio_1s,period_end_utc,str,ISO-8601 timestamp,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+audio_1s,period_start_local,str,ISO-8601 timestamp,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+audio_1s,coverage,float64,proportion,Derived from audio_100ms within continuous segments,1 second,"sample_count*0.1/window duration, capped at 1"
+audio_1s,quality_flag,str,none,Derived from audio_100ms within continuous segments,1 second,Derived aggregation; see data_quality_report.json rules
+heart_rate_daily,date_utc,str,ISO-8601 timestamp,Xiaomi MiFit heart_rate,1 UTC day,Derived aggregation; see data_quality_report.json rules
+heart_rate_daily,sample_mean_bpm,float64,bpm,Xiaomi MiFit heart_rate,1 UTC day,Arithmetic mean of samples
+heart_rate_daily,time_weighted_mean_bpm,float64,bpm,Xiaomi MiFit heart_rate,1 UTC day,"Zero-order hold to next sample, capped at 600 s"
+heart_rate_daily,median_bpm,float64,bpm,Xiaomi MiFit heart_rate,1 UTC day,Sample median
+heart_rate_daily,min_bpm,int64,bpm,Xiaomi MiFit heart_rate,1 UTC day,Sample minimum
+heart_rate_daily,max_bpm,int64,bpm,Xiaomi MiFit heart_rate,1 UTC day,Sample maximum
+heart_rate_daily,std_bpm,float64,bpm,Xiaomi MiFit heart_rate,1 UTC day,"Sample standard deviation, ddof=1"
+heart_rate_daily,sample_count,int64,count,Xiaomi MiFit heart_rate,1 UTC day,Number of original samples
+heart_rate_daily,coverage,float64,proportion,Xiaomi MiFit heart_rate,1 UTC day,Covered seconds divided by window seconds
+heart_rate_daily,covered_seconds,float64,none,Xiaomi MiFit heart_rate,1 UTC day,Derived aggregation; see data_quality_report.json rules
+heart_rate_daily,quality_flag,str,none,Xiaomi MiFit heart_rate,1 UTC day,good >=80%; partial >0%; missing =0%
+heart_rate_hourly,timestamp_utc,str,ISO-8601 timestamp,Xiaomi MiFit heart_rate,1 hour,Derived aggregation; see data_quality_report.json rules
+heart_rate_hourly,timestamp_local,str,ISO-8601 timestamp,Xiaomi MiFit heart_rate,1 hour,Derived aggregation; see data_quality_report.json rules
+heart_rate_hourly,sample_mean_bpm,float64,bpm,Xiaomi MiFit heart_rate,1 hour,Arithmetic mean of samples
+heart_rate_hourly,time_weighted_mean_bpm,float64,bpm,Xiaomi MiFit heart_rate,1 hour,"Zero-order hold to next sample, capped at 600 s"
+heart_rate_hourly,median_bpm,float64,bpm,Xiaomi MiFit heart_rate,1 hour,Sample median
+heart_rate_hourly,min_bpm,int64,bpm,Xiaomi MiFit heart_rate,1 hour,Sample minimum
+heart_rate_hourly,max_bpm,int64,bpm,Xiaomi MiFit heart_rate,1 hour,Sample maximum
+heart_rate_hourly,std_bpm,float64,bpm,Xiaomi MiFit heart_rate,1 hour,"Sample standard deviation, ddof=1"
+heart_rate_hourly,sample_count,int64,count,Xiaomi MiFit heart_rate,1 hour,Number of original samples
+heart_rate_hourly,coverage,float64,proportion,Xiaomi MiFit heart_rate,1 hour,Covered seconds divided by window seconds
+heart_rate_hourly,covered_seconds,float64,none,Xiaomi MiFit heart_rate,1 hour,Derived aggregation; see data_quality_report.json rules
+heart_rate_hourly,quality_flag,str,none,Xiaomi MiFit heart_rate,1 hour,good >=80%; partial >0%; missing =0%
+sleep_daily,sleep_date_local,str,ISO-8601 timestamp,Derived from sleep_sessions_cleaned,local sleep day,Europe/London wake date; overnight sleep belongs to wake date
+sleep_daily,total_sleep_duration_minutes,int64,min,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,main_sleep_duration_minutes,int64,min,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,nap_duration_minutes,int64,min,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,deep_sleep_duration_minutes,float64,min,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,light_sleep_duration_minutes,float64,min,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,rem_duration_minutes,float64,min,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,awake_duration_minutes,float64,min,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,main_sleep_onset_utc,str,ISO-8601 timestamp,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,main_sleep_wake_utc,str,ISO-8601 timestamp,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,main_sleep_onset_local,str,ISO-8601 timestamp,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,main_sleep_wake_local,str,ISO-8601 timestamp,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,session_count,int64,count,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,main_sleep_session_count,int64,count,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,nap_session_count,int64,count,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,sessions_with_stage_data,int64,none,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_daily,stage_data_coverage,float64,proportion,Derived from sleep_sessions_cleaned,local sleep day,Recorded stage seconds / session elapsed seconds
+sleep_daily,quality_flag,str,none,Derived from sleep_sessions_cleaned,local sleep day,Derived aggregation; see data_quality_report.json rules
+sleep_sessions_cleaned,id,int64,none,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,source,str,none,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,report_date,str,none,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,sleep_date_local,str,ISO-8601 timestamp,Xiaomi MiFit sleep_sessions and sleep_stages,session,Europe/London wake date; overnight sleep belongs to wake date
+sleep_sessions_cleaned,session_type,str,none,Xiaomi MiFit sleep_sessions and sleep_stages,session,Longest asleep duration per local wake date is main_sleep; others nap
+sleep_sessions_cleaned,raw_start_timestamp,int64,ISO-8601 timestamp,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,raw_end_timestamp,int64,ISO-8601 timestamp,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,start_utc,str,ISO-8601 timestamp,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,end_utc,str,ISO-8601 timestamp,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,start_local,str,ISO-8601 timestamp,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,end_local,str,ISO-8601 timestamp,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,source_utc_offset_seconds,int64,none,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,elapsed_minutes,float64,min,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,asleep_minutes,int64,min,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,deep_minutes,float64,min,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,light_minutes,float64,min,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,rem_minutes,float64,min,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved missing; never replaced by zero
+sleep_sessions_cleaned,awake_minutes,float64,min,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,stage_record_count,float64,count,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,stage_duration_seconds,float64,s,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,stage_data_coverage,float64,proportion,Xiaomi MiFit sleep_sessions and sleep_stages,session,Recorded stage seconds / session elapsed seconds
+sleep_sessions_cleaned,duration_consistent,bool,none,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,stage_duration_consistent,bool,none,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,sleep_components_consistent,bool,none,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+sleep_sessions_cleaned,synced_at_utc,str,ISO-8601 timestamp,Xiaomi MiFit sleep_sessions and sleep_stages,session,Preserved source field
+weather_daily,date_utc,str,ISO-8601 timestamp,Derived from weather_hourly,1 UTC day,Derived aggregation; see data_quality_report.json rules
+weather_daily,mean_temperature_2m,float64,degC,Derived from weather_hourly,1 UTC day,Derived aggregation; see data_quality_report.json rules
+weather_daily,min_temperature_2m,float64,degC,Derived from weather_hourly,1 UTC day,Derived aggregation; see data_quality_report.json rules
+weather_daily,max_temperature_2m,float64,degC,Derived from weather_hourly,1 UTC day,Derived aggregation; see data_quality_report.json rules
+weather_daily,mean_relative_humidity_2m,float64,%,Derived from weather_hourly,1 UTC day,Derived aggregation; see data_quality_report.json rules
+weather_daily,mean_cloud_cover,float64,%,Derived from weather_hourly,1 UTC day,Derived aggregation; see data_quality_report.json rules
+weather_daily,total_precipitation,float64,mm,Derived from weather_hourly,1 UTC day,Derived aggregation; see data_quality_report.json rules
+weather_daily,total_sunshine_duration,float64,s,Derived from weather_hourly,1 UTC day,Derived aggregation; see data_quality_report.json rules
+weather_daily,mean_wind_speed_10m,float64,km/h,Derived from weather_hourly,1 UTC day,Derived aggregation; see data_quality_report.json rules
+weather_daily,observed_hours,int64,none,Derived from weather_hourly,1 UTC day,Derived aggregation; see data_quality_report.json rules
+weather_daily,expected_hours,int64,none,Derived from weather_hourly,1 UTC day,Derived aggregation; see data_quality_report.json rules
+weather_daily,coverage,float64,proportion,Derived from weather_hourly,1 UTC day,Derived aggregation; see data_quality_report.json rules
+weather_daily,quality_flag,str,none,Derived from weather_hourly,1 UTC day,Derived aggregation; see data_quality_report.json rules
+weather_hourly,timestamp_utc,str,ISO-8601 timestamp,Open-Meteo Historical Weather API / hourly_weather,1 hour,Complete left-closed hourly index
+weather_hourly,timestamp_local,str,ISO-8601 timestamp,Open-Meteo Historical Weather API / hourly_weather,1 hour,UTC converted for presentation
+weather_hourly,weather_timestamp_utc,str,ISO-8601 timestamp,Open-Meteo Historical Weather API / hourly_weather,1 hour,Preserved source field
+weather_hourly,retrieval_timestamp_utc,str,ISO-8601 timestamp,Open-Meteo Historical Weather API / hourly_weather,1 hour,Preserved API retrieval time
+weather_hourly,source,str,none,Open-Meteo Historical Weather API / hourly_weather,1 hour,Preserved
+weather_hourly,data_type,str,none,Open-Meteo Historical Weather API / hourly_weather,1 hour,Preserved; historical only in processed series
+weather_hourly,temperature_2m,float64,degC,Open-Meteo Historical Weather API / hourly_weather,1 hour,Instantaneous at valid time; unchanged
+weather_hourly,relative_humidity_2m,float64,%,Open-Meteo Historical Weather API / hourly_weather,1 hour,Instantaneous; unchanged/mean for daily
+weather_hourly,cloud_cover,float64,%,Open-Meteo Historical Weather API / hourly_weather,1 hour,Instantaneous; unchanged/mean for daily
+weather_hourly,precipitation,float64,mm,Open-Meteo Historical Weather API / hourly_weather,1 hour,Preceding-hour accumulation; unchanged/sum for daily
+weather_hourly,sunshine_duration,float64,s,Open-Meteo Historical Weather API / hourly_weather,1 hour,Preceding-hour duration; unchanged/sum for daily
+weather_hourly,weather_code,int64,none,Open-Meteo Historical Weather API / hourly_weather,1 hour,Categorical; retained hourly and not averaged
+weather_hourly,wind_speed_10m,float64,km/h,Open-Meteo Historical Weather API / hourly_weather,1 hour,Instantaneous; unchanged/mean for daily
+weather_hourly,units_json,str,none,Open-Meteo Historical Weather API / hourly_weather,1 hour,Preserved source field
+weather_hourly,data_quality,str,none,Open-Meteo Historical Weather API / hourly_weather,1 hour,Preserved source field
+weather_hourly,request_id,int64,none,Open-Meteo Historical Weather API / hourly_weather,1 hour,Preserved source field
+weather_hourly,hour_present,bool,none,Open-Meteo Historical Weather API / hourly_weather,1 hour,Preserved source field
+weather_hourly,quality_flag,str,none,Open-Meteo Historical Weather API / hourly_weather,1 hour,missing/partial/valid source quality

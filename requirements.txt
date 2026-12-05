@@ -7,3 +7,5 @@ matplotlib>=3.8,<4
 pytest>=8,<10
 psycopg[binary]>=3.2,<4
 pyserial>=3.5,<4
+mifit>=0.4,<0.5
+keyring>=25,<26

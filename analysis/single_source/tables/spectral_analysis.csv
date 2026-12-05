@@ -1,0 +1,4 @@
+source,variable,sampling_interval_seconds,sample_count,frequency_resolution_hz,dominant_frequency_hz,dominant_period_hours,method,limitations
+weather,temperature_2m,3600.0,360,7.716049382716049e-07,1.5432098765432098e-06,180.0,Hann-window periodogram,15-day window; trend leakage and coarse low-frequency resolution
+weather,relative_humidity_2m,3600.0,360,7.716049382716049e-07,1.1574074074074073e-05,24.0,Hann-window periodogram,15-day window; trend leakage and coarse low-frequency resolution
+audio,rms envelope,0.105,100,0.09523809523809523,0.47619047619047616,0.0005833333333333334,Hann-window periodogram on continuous segment,~9.524 Hz feature stream; no raw-audio spectrum; finite segment

@@ -73,6 +73,31 @@ All values are clamped to 0–1. These bounds and weights are visual-design choi
 The SDK client follows Open-Meteo's recommended `requests-cache` plus `retry-requests` setup. Forecast cache
 entries expire after 15 minutes; archive requests cache indefinitely. No TouchDesigner integration is included.
 
+## Xiaomi Mi Fitness health data
+
+Heart rate, sleep sessions, and raw sleep stages are synchronized into the additive
+`heart_rate`, `sleep_sessions`, and `sleep_stages` tables in `data/bonsai.db`:
+
+```powershell
+.\.venv\Scripts\python.exe -m health
+.\.venv\Scripts\python.exe -m health.quality
+```
+
+Authentication is read from Windows Credential Manager under `little-me-mi-fitness`;
+tokens and cookies are never stored in the repository or database. The first sync reads
+30 China-local calendar days. Later runs overlap the last two days and use SQLite unique
+constraints/upserts, so repeats are idempotent while late Xiaomi cloud corrections are
+retained. Raw Unix timestamps and raw sleep-stage codes remain available alongside UTC
+columns; missing REM and other missing values remain SQL `NULL`.
+
+`sync_health.ps1` is the non-interactive one-shot entry point. The preferred Windows
+Task Scheduler configuration was rejected by a local policy that immediately disabled
+new tasks, so the installed fallback is `start_health_daemon.vbs` in the current user's
+Startup folder. It launches a single low-resource `pythonw` daemon at login. The daemon
+checks whether the latest UK-local 12:00 or 23:00 run was missed, catches it up when
+needed, then sleeps until the next one. It does not poll Xiaomi while waiting. Operational
+status only (never credentials or health measurements) rotates in `data/health_sync.log`.
+
 ## ESP32-C6 onboard audio
 
 The hardware phase lives separately under `sensors/esp32/` and targets the Waveshare
@@ -80,6 +105,33 @@ ESP32-C6-Touch-AMOLED-2.16 with ESP-IDF v5.5.2. See `sensors/esp32/HARDWARE.md` 
 source-verified pin map and `sensors/esp32/README.md` for build, flash, COM-port and
 Python receiver instructions. Sensor samples use the dedicated `audio_features` table;
 the weather tables and cloud collector are unchanged.
+
+### Start and stop audio collection (Windows)
+
+Connect the ESP32-C6 with its data-capable USB cable, then run this from any
+PowerShell working directory:
+
+```powershell
+& 'C:\Users\Ponti\Desktop\IoT\little_me\start_audio_collection.ps1'
+```
+
+The script auto-detects the Espressif USB Serial/JTAG port, initializes
+`data/bonsai.db` (including `audio_features`) and prints live measurements. Press
+`Ctrl+C` once to stop cleanly. If more than one Espressif board is connected, pass
+one explicitly, for example `-Port COM3`. Use `-Quiet` to suppress per-sample output.
+
+The database path is anchored to this project, not the current working directory.
+To verify recent real samples without changing any data:
+
+```powershell
+Set-Location 'C:\Users\Ponti\Desktop\IoT\little_me'
+.\.venv\Scripts\python.exe -c "import sqlite3; d=sqlite3.connect('data/bonsai.db'); print(d.execute('select received_at_utc,rms,peak,intensity,variation,event from audio_features order by id desc limit 10').fetchall())"
+```
+
+Normal operation is about 10 rows per second. Speak or clap near the board: RMS,
+Peak and Intensity should rise and sharp/loud sounds should set Event to 1. Do not
+run ESP-IDF Monitor at the same time as the receiver because only one process can
+own a Windows COM port.
 
 ## Automated cloud collection (GitHub Actions + Supabase)
 

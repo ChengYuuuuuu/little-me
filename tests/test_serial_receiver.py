@@ -1,7 +1,7 @@
 import sqlite3
 import pytest
 
-from sensors.serial_receiver import PREFIX, connect_sensor_db, parse_telemetry, store_audio
+from sensors.serial_receiver import PREFIX, PROJECT_ROOT, connect_sensor_db, parse_telemetry, resolve_db_path, store_audio
 
 VALID = PREFIX + '{"type":"audio","seq":123,"uptime_ms":123456,"rms":0.12,"peak":0.31,"intensity":0.24,"variation":0.05,"event":false}'
 
@@ -26,3 +26,6 @@ def test_sensor_table_is_separate_and_deduplicates_session_sequence(tmp_path):
     assert store_audio(db, row, "session-2", "2026-11-08T10:00:02Z") == 1
     assert db.execute("select count(*) from audio_features").fetchone()[0] == 2
     assert not db.execute("select name from sqlite_master where name='hourly_weather'").fetchone()
+
+def test_relative_database_path_is_project_relative():
+    assert resolve_db_path("data/bonsai.db") == (PROJECT_ROOT / "data" / "bonsai.db").resolve()

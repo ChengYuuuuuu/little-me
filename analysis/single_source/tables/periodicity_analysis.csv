@@ -1,0 +1,13 @@
+source,variable,method,lag,lag_unit,value,sample_count,notes
+weather,temperature_2m,ACF,1,hours,0.9688454893401597,360,raw hourly series
+weather,temperature_2m,ACF,12,hours,0.16452182861052048,360,raw hourly series
+weather,temperature_2m,ACF,24,hours,0.5225328304530252,360,raw hourly series
+weather,temperature_2m,ACF,48,hours,0.18159566984698625,360,raw hourly series
+weather,relative_humidity_2m,ACF,1,hours,0.9444010861173636,360,raw hourly series
+weather,relative_humidity_2m,ACF,12,hours,0.033999399137518906,360,raw hourly series
+weather,relative_humidity_2m,ACF,24,hours,0.47278112046453086,360,raw hourly series
+weather,relative_humidity_2m,ACF,48,hours,0.2671888817332239,360,raw hourly series
+heart_rate,time_weighted_mean_bpm,ACF,1,hours,0.7555941415483387,360,hourly time-weighted series; missing hours omitted
+heart_rate,time_weighted_mean_bpm,ACF,12,hours,-0.5192534763824314,360,hourly time-weighted series; missing hours omitted
+heart_rate,time_weighted_mean_bpm,ACF,24,hours,0.5970026318581911,360,hourly time-weighted series; missing hours omitted
+heart_rate,time_weighted_mean_bpm,ACF,48,hours,0.5380354973580269,360,hourly time-weighted series; missing hours omitted

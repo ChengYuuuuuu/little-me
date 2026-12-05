@@ -82,7 +82,14 @@ class PostgresDatabase:
         self.connection.commit()
         return cur.rowcount
 
-    def weather_rows(self, table: str):
+    def weather_rows(self, table: str, start=None, end=None):
         if table not in ("hourly_weather", "current_weather"):
             raise ValueError("unsupported table")
-        return list(self.connection.execute(f"SELECT * FROM {table} ORDER BY weather_timestamp_utc"))
+        where, params = [], []
+        if start:
+            where.append("weather_timestamp_utc >= %s"); params.append(start)
+        if end:
+            where.append("weather_timestamp_utc < %s"); params.append(end)
+        clause = f" WHERE {' AND '.join(where)}" if where else ""
+        return list(self.connection.execute(
+            f"SELECT * FROM {table}{clause} ORDER BY weather_timestamp_utc", params))

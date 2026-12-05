@@ -4,8 +4,8 @@ Target: **Waveshare ESP32-C6-Touch-AMOLED-2.16**, ESP-IDF v5.5.2, target `esp32c
 This is not compatible with ESP32-S3-LCD-1.85.
 
 The firmware captures 16 kHz, stereo, signed 16-bit ES7210 samples in 100 ms windows.
-It emits RMS, peak, noise-floor-normalized intensity, adjacent-window variation and a
-sudden-event flag. Thresholds are compile-time constants in `main/main.c`; they are
+It emits RMS, peak, measured-range-normalized intensity, adjacent-window variation and a
+sudden-event flag. Thresholds are compile-time constants in `main/main.cpp`; they are
 artistic/sensing calibration choices and require tuning in the actual installation.
 No audio is recorded or uploaded.
 
@@ -53,14 +53,16 @@ only fabricated/test input has been observed. Exit the monitor with `Ctrl+]`.
 
 ## Windows receiver
 
-From the repository root and activated Python environment:
+From the repository root, the simplest command is:
 
 ```powershell
-pip install -r requirements.txt
-python -m sensors.serial_receiver --port COM5
+.\start_audio_collection.ps1
 ```
 
-Omit `--port` only when exactly one likely serial device is connected. The receiver
-shows a short live line, reconnects after disconnects, adds a UTC reception timestamp,
-and inserts into the dedicated `audio_features` table in `data/bonsai.db`. It ignores
-normal ESP-IDF logs because telemetry has the `DBONSAI_JSON:` prefix.
+The launcher uses the project virtual environment and auto-detects an Espressif port.
+Pass `-Port COM5` only when needed. The receiver shows a short live line, rescans and
+reconnects after disconnects, adds a UTC reception timestamp, and initializes/inserts
+the dedicated `audio_features` table in the project-root `data/bonsai.db` regardless
+of the launch directory. It ignores normal ESP-IDF logs because telemetry has the
+`DBONSAI_JSON:` prefix. Stop with `Ctrl+C`. ESP-IDF Monitor must be stopped first so
+it does not retain exclusive ownership of the COM port.

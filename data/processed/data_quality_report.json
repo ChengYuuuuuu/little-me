@@ -1,0 +1,230 @@
+{
+  "analysis_window": {
+    "start_inclusive_utc": "2026-11-07T00:00:00+00:00",
+    "end_exclusive_utc": "2026-11-22T00:00:00+00:00",
+    "duration_days": 15,
+    "expected_hours": 360
+  },
+  "time_policy": {
+    "storage_and_cross_source_standard": "UTC",
+    "local_reference": "Europe/London",
+    "sleep_day_assignment": "Europe/London local wake date; prevents overnight sessions being split at midnight.",
+    "event_receive_sync_distinction": "Occurrence timestamps, received_at_utc, retrieval_timestamp_utc and synced_at_utc remain separate."
+  },
+  "rules": {
+    "no_interpolation": true,
+    "no_signal_filtering": true,
+    "no_normalisation": true,
+    "no_cross_source_alignment": true
+  },
+  "weather": {
+    "historical_input_records": 360,
+    "expected_hours": 360,
+    "distinct_hours": 360,
+    "duplicate_timestamp_rows": 0,
+    "missing_values": {
+      "temperature_2m": 0,
+      "relative_humidity_2m": 0,
+      "cloud_cover": 0,
+      "precipitation": 0,
+      "sunshine_duration": 0,
+      "weather_code": 0,
+      "wind_speed_10m": 0
+    },
+    "invalid_values": {
+      "temperature_2m": 0,
+      "relative_humidity_2m": 0,
+      "cloud_cover": 0,
+      "precipitation": 0,
+      "sunshine_duration": 0,
+      "weather_code": 0,
+      "wind_speed_10m": 0
+    },
+    "forecast_retained_in_database": {
+      "records": 336,
+      "distinct_hours": 168,
+      "min_time": "2026-11-07T00:00:00Z",
+      "max_time": "2026-11-13T23:00:00Z"
+    },
+    "hourly_output_records": 360,
+    "daily_output_records": 15
+  },
+  "heart_rate": {
+    "input_records": 2776,
+    "missing_values": {
+      "id": 0,
+      "source": 0,
+      "raw_timestamp": 0,
+      "timestamp_utc": 0,
+      "bpm": 0,
+      "raw_type": 0,
+      "synced_at_utc": 0
+    },
+    "invalid_bpm_records": 0,
+    "bpm_min": 53,
+    "bpm_max": 147,
+    "duplicate_timestamps": 0,
+    "raw_type_counts": {
+      "0": 2776
+    },
+    "raw_type_definition": "Source-owned sample-type integer; the available MiFit client does not interpret its values.",
+    "interval_seconds_top": {
+      "600": 1920,
+      "60": 607,
+      "120": 59,
+      "1200": 35,
+      "240": 27,
+      "180": 26,
+      "300": 22,
+      "420": 21,
+      "480": 18,
+      "540": 17,
+      "360": 17,
+      "1800": 3,
+      "720": 2,
+      "1080": 1
+    },
+    "gaps_over_10_minutes": 41,
+    "max_gap_seconds": 1800,
+    "max_hold_seconds": 600,
+    "hourly_output_records": 360,
+    "daily_output_records": 15,
+    "mean_absolute_difference_sample_vs_weighted_hourly_bpm": 0.4428128430780394
+  },
+  "sleep": {
+    "input_sessions": 21,
+    "input_stage_records": 220,
+    "main_sleep_sessions": 15,
+    "nap_sessions": 6,
+    "sessions_without_stage_data": 6,
+    "rem_missing_sessions": 21,
+    "duration_inconsistent_sessions": 0,
+    "stage_duration_inconsistent_sessions": 6,
+    "component_inconsistent_sessions": 6,
+    "report_date_differs_from_local_wake_date": 0,
+    "session_output_records": 21,
+    "daily_output_records": 15
+  },
+  "audio": {
+    "input_records": 257466,
+    "sessions": {
+      "5984ef70-5091-4f20-8a62-4cf9d84b181e": {
+        "records": 250179,
+        "segments": 33,
+        "first_received_utc": "2026-11-20T16:44:25.456233Z",
+        "last_received_utc": "2026-11-20T23:42:24.273131Z",
+        "first_device_timestamp_utc_estimated": "2026-11-20T16:44:25.456233Z",
+        "last_device_timestamp_utc_estimated": "2026-11-20T23:42:24.856233Z",
+        "seq_missing_count": 616,
+        "event_active_windows": 5463,
+        "median_uptime_interval_ms": 105.0,
+        "effective_rate_hz_from_uptime": 9.523809523809524,
+        "max_uptime_gap_ms": 46605,
+        "median_receive_offset_ms": -669.0690000000001,
+        "max_absolute_receive_offset_ms": 16632.453999999998
+      },
+      "9a3911fa-fa2c-4522-83f7-d8029207ca58": {
+        "records": 6939,
+        "segments": 2,
+        "first_received_utc": "2026-11-20T13:39:33.211372Z",
+        "last_received_utc": "2026-11-20T13:54:06.517609Z",
+        "first_device_timestamp_utc_estimated": "2026-11-20T13:39:33.211372Z",
+        "last_device_timestamp_utc_estimated": "2026-11-20T13:54:06.510372Z",
+        "seq_missing_count": 1795,
+        "event_active_windows": 13,
+        "median_uptime_interval_ms": 105.0,
+        "effective_rate_hz_from_uptime": 9.523809523809524,
+        "max_uptime_gap_ms": 179595,
+        "median_receive_offset_ms": 3.666,
+        "max_absolute_receive_offset_ms": 185955.286
+      },
+      "cebdd5a3-e260-4289-a63e-448cfc16f193": {
+        "records": 348,
+        "segments": 1,
+        "first_received_utc": "2026-11-20T13:22:30.882003Z",
+        "last_received_utc": "2026-11-20T13:23:05.592382Z",
+        "first_device_timestamp_utc_estimated": "2026-11-20T13:22:30.882003Z",
+        "last_device_timestamp_utc_estimated": "2026-11-20T13:23:05.592003Z",
+        "seq_missing_count": 0,
+        "event_active_windows": 18,
+        "median_uptime_interval_ms": 105.0,
+        "effective_rate_hz_from_uptime": 9.523809523809524,
+        "max_uptime_gap_ms": 106,
+        "median_receive_offset_ms": -0.037499999999968114,
+        "max_absolute_receive_offset_ms": 9.11
+      }
+    },
+    "duplicate_session_seq": 0,
+    "invalid_values": {
+      "rms": 0,
+      "peak": 0,
+      "intensity": 0,
+      "variation": 0
+    },
+    "peak_less_than_rms": 0,
+    "event_active_windows": 5494,
+    "feature_ranges": {
+      "rms": {
+        "min": 0.000148,
+        "max": 0.330263
+      },
+      "peak": {
+        "min": 0.000488,
+        "max": 1.0
+      },
+      "intensity": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "variation": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    "raw_output_records": 257466,
+    "one_second_output_records": 25776,
+    "one_minute_output_records": 467
+  },
+  "outputs": {
+    "audio_100ms.csv": {
+      "records": 257466,
+      "sha256": "467fdfa86a66b0da421288efc68d020f4b83d12e57979ce1dc51a0f5932cd618"
+    },
+    "audio_1min.csv": {
+      "records": 467,
+      "sha256": "25f8ccc0f4d670df2b0ea723af7a09cc3e962ccaa00fb91182ffb619465e7851"
+    },
+    "audio_1s.csv": {
+      "records": 25776,
+      "sha256": "6d9ffbdf9f685b9225458693aa3663e46517332b87eba7d8c61ddcc2444852b4"
+    },
+    "data_dictionary.csv": {
+      "records": 151,
+      "sha256": "ad980ea6f338e90c45b9fe8f40e5e65d18b53d2250a97b47829f71da8f530376"
+    },
+    "heart_rate_daily.csv": {
+      "records": 15,
+      "sha256": "23c403c3ebdc1390d7451997eba9883e0c5cb14895d33ce4742a45f33fb978c8"
+    },
+    "heart_rate_hourly.csv": {
+      "records": 360,
+      "sha256": "d907a2e24f20068d588b09e72eecf198f8f7c0af832467b212abe4cdefbb5b1c"
+    },
+    "sleep_daily.csv": {
+      "records": 15,
+      "sha256": "2ef652a272bea683a476ec3d826d87124675abbc87d4220e49d84430af0feef6"
+    },
+    "sleep_sessions_cleaned.csv": {
+      "records": 21,
+      "sha256": "de6c195d50bbf0a80e18a0e177ddf13731052fadaa3db12fe245a1951f1c41e8"
+    },
+    "weather_daily.csv": {
+      "records": 15,
+      "sha256": "f47dade522ae1e1f336898d970ed2ac100d45abfdf492e1d8cda02a55a44c606"
+    },
+    "weather_hourly.csv": {
+      "records": 360,
+      "sha256": "ab20e5cf2fccc01b9db7e0897dc35936d7d689a6418ba769fed5b35d9d0bd0db"
+    }
+  }
+}

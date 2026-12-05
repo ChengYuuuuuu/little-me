@@ -1,0 +1,5 @@
+data_source,phenomenon,method,parameters,quantitative_evidence,limitations,recommended_application
+weather,Environmental exposure,Variable-specific causal summaries,Temperature/humidity: 6 h EMA; rainfall: 24 h accumulation,Temperature ACF at 24 h=0.523,15 days; no seasonal inference,Immediate appearance and slow environmental state
+heart_rate,Irregular physiological observations,Time-weighted aggregation,5 min and hourly; 600 s maximum hold; coverage flags,5 min arithmetic/weighted MAD=0.031 bpm,Estimates; no emotional or clinical inference,Coverage-aware dynamic input
+sleep,Daily personal rhythm,Raw plus robust 3-day summary,3-day rolling median; unwrapped local clock time,Mean=6.47 h; range=5.12 h,15 days; REM unavailable,Slow state and rhythm
+audio,Feature-envelope activity,Causal short-window smoother with fast raw channels,rms_median3; raw Peak and Event retained,Background reduction=18.2%; peak retention=0.734; shift=0.105 s,"No raw audio, SPL calibration or labels",Immediate interaction candidate

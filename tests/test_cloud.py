@@ -47,11 +47,18 @@ def test_secure_dsn_requires_tls_without_overriding_explicit_mode():
 
 def test_sqlite_to_cloud_upload_preserves_rows_and_is_repeatable(tmp_path):
     source = connect(tmp_path / "source.db")
-    insert_hourly(source, [hourly()], config.UNITS, None)
-    insert_current(source, current(), config.UNITS, None)
+    request_id = source.execute("""INSERT INTO api_requests
+      (requested_at_utc,completed_at_utc,endpoint,request_type,parameters_json,status,response_count)
+      VALUES (?,?,?,?,?,?,?)""", ("2024-01-01T01:00:00Z", "2024-01-01T01:00:01Z",
+      "endpoint", "forecast", "{}", "success", 2)).lastrowid
+    source.commit()
+    insert_hourly(source, [hourly()], config.UNITS, request_id)
+    insert_current(source, current(), config.UNITS, request_id)
     destination = connect(tmp_path / "destination.db")
     first = copy_weather(source, destination); second = copy_weather(source, destination)
     assert first["hourly_weather"] == 1 and first["current_weather"] == 1
     assert second["hourly_weather"] == 0 and second["current_weather"] == 0
     assert destination.execute("select count(*) from hourly_weather").fetchone()[0] == 1
+    assert destination.execute("select count(*) from api_requests").fetchone()[0] == 1
+    assert destination.execute("select request_id from hourly_weather").fetchone()[0] is not None
     assert destination.execute("select data_quality from hourly_weather").fetchone()[0] == "partial"
