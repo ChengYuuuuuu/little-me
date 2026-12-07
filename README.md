@@ -75,8 +75,9 @@ entries expire after 15 minutes; archive requests cache indefinitely. No TouchDe
 
 ## Xiaomi Mi Fitness health data
 
-Heart rate, sleep sessions, and raw sleep stages are synchronized into the additive
-`heart_rate`, `sleep_sessions`, and `sleep_stages` tables in `data/bonsai.db`:
+Heart rate, sleep sessions, raw sleep stages, daily steps, and daily activity are
+synchronized into the additive `heart_rate`, `sleep_sessions`, `sleep_stages`, and
+`daily_activity` tables in `data/bonsai.db`:
 
 ```powershell
 .\.venv\Scripts\python.exe -m health
@@ -84,8 +85,9 @@ Heart rate, sleep sessions, and raw sleep stages are synchronized into the addit
 ```
 
 Authentication is read from Windows Credential Manager under `little-me-mi-fitness`;
-tokens and cookies are never stored in the repository or database. The first sync reads
-30 China-local calendar days. Later runs overlap the last two days and use SQLite unique
+tokens and cookies are never stored in the repository or database. The first health sync
+reads 30 China-local calendar days; the first daily-activity sync backfills to the earliest
+locally stored heart-rate or sleep date. Later runs overlap the last two days and use SQLite unique
 constraints/upserts, so repeats are idempotent while late Xiaomi cloud corrections are
 retained. Raw Unix timestamps and raw sleep-stage codes remain available alongside UTC
 columns; missing REM and other missing values remain SQL `NULL`.

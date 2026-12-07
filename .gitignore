@@ -11,3 +11,26 @@ outputs/*.png
 .test-tmp/
 sensors/esp32/build/
 sensors/esp32/sdkconfig
+# Controlled raw audio is private, local-only experimental data.
+data/acoustic/recordings/
+data/acoustic/pilot/
+data/acoustic/logs/
+data/acoustic/metadata/
+data/acoustic/labels/
+data/acoustic/features/
+analysis/acoustic_ml/audio_examples/
+models/acoustic/*.joblib
+data/state_inputs/
+data/runtime_state/
+visualisation/node_modules/
+tmp/edge-*-profile/
+tmp/
+data/aligned/
+analysis/report_evidence/
+# Generated analyses may contain personal health/audio-derived observations.
+analysis/acoustic/
+analysis/acoustic_ml/
+analysis/acoustic_pilot/
+analysis/cross_source/
+analysis/feature_selection/
+analysis/state_engine/

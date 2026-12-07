@@ -1,0 +1,47 @@
+import * as THREE from 'three';
+import {AssetLoader} from './AssetRegistry.js';
+import {cloneScene} from './defaultScene.js';
+import {mapPondState} from './pondMapping.js';
+
+const circle=(radius,color,opacity=1)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(radius,48),new THREE.MeshStandardMaterial({color,roughness:.55,transparent:opacity<1,opacity,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;return m};
+export class LivingPondRenderer{
+  constructor(canvas,{device=false,studio=false,config=cloneScene()}={}){
+    this.canvas=canvas;this.device=device;this.studio=studio;this.config=structuredClone(config);this.loader=new AssetLoader();this.instances=new Map();this.animated=[];this.clock=new THREE.Clock();this.paused=false;this.lastTime=0;
+    this.scene=new THREE.Scene();this.scene.background=new THREE.Color(0xf7f7f3);this.scene.fog=new THREE.Fog(0xf7f7f3,13,22);
+    this.camera=new THREE.OrthographicCamera(-4,4,4,-4,.1,50);this.camera.position.fromArray(this.config.camera.position);this.camera.lookAt(...this.config.camera.target);this.camera.zoom=this.config.camera.zoom;this.camera.updateProjectionMatrix();
+    this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});this.renderer.setPixelRatio(1);this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    this.world=new THREE.Group();this.scene.add(this.world);this.assetRoot=new THREE.Group();this.world.add(this.assetRoot);
+    this.fill=new THREE.HemisphereLight(0xffffff,0x9eaa93,this.config.lighting.fillIntensity);this.scene.add(this.fill);this.key=new THREE.DirectionalLight(0xfff2db,this.config.lighting.keyIntensity);this.key.position.set(5,9,6);this.key.castShadow=true;this.key.shadow.mapSize.set(1024,1024);this.scene.add(this.key);
+    this.water=circle(1.84,0x78b8bd,.88);this.water.position.y=.22;this.water.renderOrder=1;this.world.add(this.water);
+    this.waterRings=new THREE.Group();this.world.add(this.waterRings);for(let i=0;i<6;i++){const ring=new THREE.Mesh(new THREE.RingGeometry(.08,.105,32),new THREE.MeshBasicMaterial({color:0xe5ffff,transparent:true,opacity:0,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.235;ring.userData.phase=i/6;this.waterRings.add(ring)}
+    this.geothermal=new THREE.Group();this.geothermal.position.set(1.05,.26,.62);this.world.add(this.geothermal);this.makeGeothermal();
+    this.shadow=circle(3.25,0xcfd3cc,.3);this.shadow.position.y=-.5;this.shadow.scale.y=.72;this.scene.add(this.shadow);
+    this.ready=this.loadConfig(this.config);this.resize();addEventListener('resize',()=>this.resize());this.animate();
+  }
+  async loadConfig(config){this.config=structuredClone(config);this.assetRoot.clear();this.instances.clear();this.animated=[];const pending=[];for(const item of this.config.instances){const wrapper=this.loader.instantiate(item.assetId,this.config.assetMode);wrapper.name=item.id;wrapper.userData.instanceId=item.id;this.applyTransform(wrapper,item);this.assetRoot.add(wrapper);this.instances.set(item.id,wrapper);pending.push(wrapper.userData.ready);if(item.assetId.startsWith('cloud')||['grass_01','sprout_01','flower_01','flower_02'].includes(item.assetId))this.animated.push(wrapper)}await Promise.all(pending);return this}
+  applyTransform(wrapper,item){wrapper.position.fromArray(item.position);wrapper.rotation.fromArray(item.rotation);wrapper.scale.fromArray(item.scale);wrapper.visible=item.visible!==false}
+  async reloadAssets(mode=this.config.assetMode){this.config.assetMode=mode;await this.loadConfig(this.config);if(this.state)this.update(this.state,this.manual)}
+  async replaceInstanceFromFile(instanceId,file){const wrapper=this.instances.get(instanceId);if(!wrapper||!file)return;const url=URL.createObjectURL(file);try{const gltf=await this.loader.loader.loadAsync(url);wrapper.clear();wrapper.add(gltf.scene);wrapper.userData.source='local-glb-preview';wrapper.userData.loadError=null}catch(error){wrapper.userData.loadError=String(error?.message||error);throw error}finally{URL.revokeObjectURL(url)}}
+  updateConfig(config){this.config=structuredClone(config);this.camera.position.fromArray(config.camera.position);this.camera.lookAt(...config.camera.target);this.camera.zoom=config.camera.zoom;this.camera.updateProjectionMatrix();this.key.intensity=config.lighting.keyIntensity;this.fill.intensity=config.lighting.fillIntensity;for(const item of config.instances){const w=this.instances.get(item.id);if(w)this.applyTransform(w,item)}}
+  makeGeothermal(){this.bubbles=[];this.steam=[];for(let i=0;i<7;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.035+i*.006,8,6),new THREE.MeshStandardMaterial({color:0xdff9f7,transparent:true,opacity:.75}));b.userData.phase=i/7;b.position.set((i%3-.8)*.11,0,(i%2-.5)*.12);this.geothermal.add(b);this.bubbles.push(b)}for(let i=0;i<4;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.13+i*.025,10,7),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.12,depthWrite:false}));s.userData.phase=i/4;s.scale.y=1.6;this.geothermal.add(s);this.steam.push(s)}}
+  update(state,manual={}){this.state=state;this.manual=manual;this.mapped=mapPondState(state,manual);const {growth:g,appearance:a}=this.mapped,richness=.35+.65*g.maturity;if(this.activityKind!==this.mapped.activity.kind)this.triggerActivity(this.mapped.activity.kind);
+    for(const item of this.config.instances){const w=this.instances.get(item.id);if(!w)continue;let factor=1,shown=item.visible!==false;w.position.fromArray(item.position);w.rotation.fromArray(item.rotation);
+      if(item.assetId.startsWith('sprout')){factor=.35+.9*g.sleep;if(item.id.endsWith('b'))shown&&=g.sleep>.42&&richness>.45}
+      if(item.assetId.startsWith('flower')){factor=(.25+.95*g.sun)*(.4+.6*a.sun);if(item.id.endsWith('b'))shown&&=g.sun>.38&&richness>.48;factor*=item.assetId.endsWith('02')?.65+.7*g.temperature:1.25-.5*g.temperature}
+      if(item.assetId.startsWith('moss')){factor=.35+1.05*g.rain;if(item.id.endsWith('b'))shown&&=g.rain>.28}
+      if(item.assetId.startsWith('grass'))factor=.45+.7*richness;if(item.assetId.startsWith('cloud'))factor=.25+1.05*a.cloud;if(item.assetId==='lily_pad')factor=.5+.55*richness;
+      if(['sprout_01','grass_01','flower_01','flower_02','moss_01','moss_02'].includes(item.assetId)){const hash=[...item.id].reduce((s,c)=>s+c.charCodeAt(0),0);w.position.x+=(g.layoutDeviation-.5)*.28*Math.sin(hash);w.position.z+=(g.layoutDeviation-.5)*.28*Math.cos(hash);w.rotation.y+=(g.layoutDeviation-.5)*.45*Math.sin(hash*.7)}
+      w.userData.dataScale=factor;w.scale.fromArray(item.scale).multiplyScalar(factor);w.visible=shown&&richness>(item.id.charCodeAt(item.id.length-1)%5)*.055}
+    const thermal=Math.max(0,Math.min(1,a.temperature+(a.temperatureTrend-.5)*.25));this.water.position.y=.17+.15*a.rain;this.water.material.color.setHSL(.52+.04*(.5-thermal),.34,.58+.08*a.daylight);this.scene.background.setHSL(.12+.47*(1-thermal),.12,.91+.06*a.daylight);this.key.color.setHSL(.10+.06*thermal,.42,.9);this.key.intensity=this.config.lighting.keyIntensity*(.52+.6*a.daylight);this.bubbleStrength=this.mapped.appearance.heartRateAvailable?(.35+.9*a.heartRateDeviation):.2;this.steamStrength=this.mapped.appearance.heartRateAvailable?(.18+.65*a.heartRateDeviation):.12;
+  }
+  triggerActivity(kind){this.activityKind=kind||'Unknown';this.activityStart=this.clock.elapsedTime}
+  resize(){const w=this.device?480:this.canvas.clientWidth||800,h=this.device?480:this.canvas.clientHeight||600;this.renderer.setSize(w,h,false);const aspect=w/h,span=4;this.camera.left=-span*aspect;this.camera.right=span*aspect;this.camera.top=span;this.camera.bottom=-span;this.camera.updateProjectionMatrix()}
+  animate(){requestAnimationFrame(()=>this.animate());const t=this.clock.getElapsedTime(),dt=this.paused?0:t-this.lastTime;this.lastTime=t;if(!this.paused){const a=this.mapped?.appearance||{cloud:.5,sleep:.5};this.water.material.opacity=.84+.035*Math.sin(t*.7);this.water.rotation.z=.012*Math.sin(t*.23);
+      const age=t-(this.activityStart||-99),kind=this.activityKind||this.mapped?.activity?.kind||'Unknown',activity=age<3?1-age/3:.12,sway=kind.includes('Vocal')||kind.includes('Musical')?2:kind.includes('Respiratory')&&age<2?2.6:1;this.animated.forEach((w,i)=>{if(w.userData.assetId?.startsWith('cloud'))w.position.x+=dt*(.025+.025*a.cloud);else{w.rotation.z=.025*Math.sin(t*.9+i)*(.45+a.sleep)*sway;w.rotation.x=.012*Math.cos(t*.7+i)*sway}});
+      const waveRate=kind.includes('Typing')?2.8:kind.includes('Laughter')?.7:1.15;this.waterRings.children.forEach((r,i)=>{const p=(t*waveRate+r.userData.phase)%1;r.scale.setScalar(.5+p*8);r.material.opacity=(1-p)*.22*activity;r.position.x=kind.includes('Typing')?.45:0;r.position.z=kind.includes('Typing')?-.25:0});
+      this.bubbles.forEach((b,i)=>{const p=(t*(.35+this.bubbleStrength*.8)+b.userData.phase)%1;b.position.y=p*.62;b.scale.setScalar(.6+p);b.material.opacity=(1-p)*(.3+.5*this.bubbleStrength)});this.steam.forEach((s,i)=>{const p=(t*.16+s.userData.phase)%1;s.position.set(Math.sin(t*.3+i)*.12,.35+p*1.0,Math.cos(t*.22+i)*.1);s.scale.setScalar(.6+p*.8);s.scale.y*=1.5;s.material.opacity=(1-p)*this.steamStrength});
+    }this.renderer.render(this.scene,this.camera)}
+  setPaused(value){this.paused=value}
+  capture(type='image/png',quality=.9){return new Promise(resolve=>this.canvas.toBlob(resolve,type,quality))}
+  dispose(){this.renderer.dispose()}
+}

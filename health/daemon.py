@@ -65,9 +65,9 @@ def run_due_sync(logger: logging.Logger) -> None:
         return
     logger.info(
         "sync success start=%s end=%s heart_rate_processed=%s "
-        "sleep_sessions_processed=%s sleep_stages_processed=%s",
+        "sleep_sessions_processed=%s sleep_stages_processed=%s daily_activity_processed=%s",
         result["start"], result["end"], result["heart_rate"],
-        result["sleep_sessions"], result["sleep_stages"],
+        result["sleep_sessions"], result["sleep_stages"], result["daily_activity"],
     )
 
 

@@ -1,0 +1,25 @@
+{
+  "version": "ecosystem-island-v1",
+  "recovery": {
+    "weights": {"sleep_duration": 0.4, "sleep_continuity": 0.3, "sleep_regularity": 0.3},
+    "threshold": 0.7
+  },
+  "activity": {
+    "weights": {"active_calories": 0.4, "steps": 0.2, "activity_duration": 0.2, "activity_count": 0.1, "distance": 0.1},
+    "threshold": 0.7
+  },
+  "lifecycle": {
+    "peak_streak_days": 5,
+    "death_window_days": 14,
+    "minimum_size": 0.2,
+    "minimum_density": 0.2,
+    "base_daily_rate": 0.16,
+    "revival_size": 0.2,
+    "revival_density": 0.2
+  },
+  "water": {"dry_after_days_without_rain": 7},
+  "normalisation": {
+    "wind_speed_kmh": [0, 60],
+    "heart_rate_bpm": [40, 180]
+  }
+}

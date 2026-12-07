@@ -7,7 +7,28 @@ The firmware captures 16 kHz, stereo, signed 16-bit ES7210 samples in 100 ms win
 It emits RMS, peak, measured-range-normalized intensity, adjacent-window variation and a
 sudden-event flag. Thresholds are compile-time constants in `main/main.cpp`; they are
 artistic/sensing calibration choices and require tuning in the actual installation.
-No audio is recorded or uploaded.
+Feature Mode remains the power-on default and records no raw audio. PCM Experiment
+Mode is available only after an explicit `PCM_START` command from the local receiver;
+it streams one verified interleaved input slot as mono and never uploads audio.
+
+## PCM experiment mode
+
+The experimental stream is 16,000 Hz, signed 16-bit little-endian mono. The ES7210
+and I2S interface remain two-channel; firmware selects input channel zero rather than
+averaging microphones. A 16 KiB bounded ring buffer decouples capture and USB output.
+Packets include session/sequence/sample indices, device uptime and CRC32. Buffer loss
+is reported and makes the host recording invalid.
+
+From the repository root, after flashing the new firmware and closing ESP-IDF Monitor:
+
+```powershell
+.\.venv\Scripts\python.exe -m sensors.pcm_receiver --port COM5 --duration 30 --batch pilot
+.\.venv\Scripts\python.exe -m sensors.acoustic_collector
+```
+
+The GUI uses a silent visual countdown. Raw WAV data stays under `data/acoustic/` and
+is git-ignored. Do not begin formal collection until the 30-second, 10-minute and
+five-class pilot gates have been completed and reviewed.
 
 ## VS Code / ESP-IDF v5.5.2 setup
 

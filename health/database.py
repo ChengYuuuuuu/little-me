@@ -52,6 +52,22 @@ CREATE TABLE IF NOT EXISTS sleep_stages (
  UNIQUE(sleep_session_id, raw_start_timestamp, raw_end_timestamp, raw_stage_code)
 );
 CREATE INDEX IF NOT EXISTS idx_sleep_stages_session ON sleep_stages(sleep_session_id);
+
+CREATE TABLE IF NOT EXISTS daily_activity (
+ id INTEGER PRIMARY KEY,
+ source TEXT NOT NULL,
+ activity_date TEXT NOT NULL,
+ raw_timestamp INTEGER,
+ steps INTEGER,
+ distance_m INTEGER,
+ step_calories INTEGER,
+ activity_count INTEGER,
+ activity_minutes INTEGER,
+ active_kcal INTEGER,
+ synced_at_utc TEXT NOT NULL,
+ UNIQUE(source, activity_date)
+);
+CREATE INDEX IF NOT EXISTS idx_daily_activity_date ON daily_activity(activity_date);
 """
 
 

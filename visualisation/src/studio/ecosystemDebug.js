@@ -1,0 +1,9 @@
+import config from '../../config/ecosystem_mapping.json';
+const clamp=v=>Math.max(0,Math.min(1,Number(v)));
+const peak=h=>{let n=0;for(const v of h){if(v==null)continue;n=v?n+1:0;if(n>=config.lifecycle.peak_streak_days)return true}return false};
+export class EcosystemDebugState{
+  constructor(){this.reset()}
+  reset(){this.day=0;this.size=.5;this.density=.5;this.alive=true;this.recoveryStreak=0;this.activityStreak=0;this.recoveryHistory=[];this.activityHistory=[]}
+  advance(recovery,activity,solar){this.day++;const r=recovery>=config.recovery.threshold,a=activity>=config.activity.threshold;this.recoveryStreak=r?this.recoveryStreak+1:0;this.activityStreak=a?this.activityStreak+1:0;this.recoveryHistory=[...this.recoveryHistory,r].slice(-config.lifecycle.death_window_days);this.activityHistory=[...this.activityHistory,a].slice(-config.lifecycle.death_window_days);const death=h=>h.length===config.lifecycle.death_window_days&&!peak(h);if(death(this.recoveryHistory)||death(this.activityHistory))this.alive=false;if(!this.alive&&r&&a){this.alive=true;this.size=config.lifecycle.revival_size;this.density=config.lifecycle.revival_density}if(this.alive){const rate=config.lifecycle.base_daily_rate*(.65+.7*clamp(solar));for(const [key,value,threshold,streak,min] of [['size',recovery,config.recovery.threshold,this.recoveryStreak,config.lifecycle.minimum_size],['density',activity,config.activity.threshold,this.activityStreak,config.lifecycle.minimum_density]]){const target=value>=threshold?1:min,speed=rate*(.25+.75*Math.abs(value-threshold)/Math.max(threshold,1-threshold));this[key]=clamp(this[key]+Math.max(-speed,Math.min(speed,target-this[key])));if(streak>=config.lifecycle.peak_streak_days)this[key]=1}}else{this.size=0;this.density=0}}
+  view(){return {day:this.day,vegetationSize:this.size,vegetationDensity:this.density,alive:this.alive,recoveryStreak:this.recoveryStreak,activityStreak:this.activityStreak}}
+}

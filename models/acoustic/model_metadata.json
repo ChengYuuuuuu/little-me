@@ -1,0 +1,33 @@
+{
+  "model_version": "acoustic-personal-v1",
+  "selected_experiment": "E2",
+  "model_type": "rf",
+  "classes": {
+    "C01": "Respiratory Sounds",
+    "C02": "Laughter",
+    "C03": "Vocal & Musical Sounds",
+    "C04": "Typing"
+  },
+  "training_scope": "personal prototype; one recording per class",
+  "evaluation_scope": "within-recording temporal holdout",
+  "selected_using": "validation only",
+  "locked_test_metrics": {
+    "experiment": "E2",
+    "split": "test",
+    "accuracy": 0.95,
+    "balanced_accuracy": 0.95,
+    "macro_precision": 0.9583333333333334,
+    "macro_recall": 0.95,
+    "macro_f1": 0.9494949494949495,
+    "support": 20,
+    "training_time_seconds": 0.3190864000353031,
+    "feature_extraction_ms_per_window": 5.297807407461935,
+    "inference_latency_ms_per_window": 2.5315199978649616,
+    "model_size_bytes": 268564,
+    "model": "rf",
+    "feature_set": "basic_temporal",
+    "feature_count": 9,
+    "preprocessing": "raw"
+  },
+  "rejection_status": "provisional; no independent unknown/background dataset"
+}

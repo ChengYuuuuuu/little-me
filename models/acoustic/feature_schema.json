@@ -1,0 +1,53 @@
+{
+  "feature_order": [
+    "rms",
+    "peak",
+    "crest_factor",
+    "envelope_variation",
+    "active_time_ratio",
+    "peak_count",
+    "rise_time",
+    "inter_peak_interval",
+    "autocorrelation_lag1"
+  ],
+  "groups": {
+    "basic": [
+      "rms",
+      "peak",
+      "crest_factor",
+      "envelope_variation"
+    ],
+    "temporal": [
+      "active_time_ratio",
+      "peak_count",
+      "rise_time",
+      "inter_peak_interval",
+      "autocorrelation_lag1"
+    ],
+    "spectral": [
+      "zcr",
+      "spectral_centroid_hz",
+      "spectral_bandwidth_hz",
+      "spectral_rolloff_85_hz",
+      "band_0_250",
+      "band_250_500",
+      "band_500_1000",
+      "band_1000_2000",
+      "band_2000_4000",
+      "band_4000_8000",
+      "mfcc_1",
+      "mfcc_2",
+      "mfcc_3",
+      "mfcc_4",
+      "mfcc_5",
+      "mfcc_6",
+      "mfcc_7",
+      "mfcc_8",
+      "mfcc_9",
+      "mfcc_10",
+      "mfcc_11",
+      "mfcc_12",
+      "mfcc_13"
+    ]
+  }
+}

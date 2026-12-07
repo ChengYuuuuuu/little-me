@@ -1,0 +1,21 @@
+domain,input,actual_source,processing,primary_visual_output,status,limitation
+environment,Cloud cover,Open-Meteo cloud_cover / A03,0-1 existing normalisation,Cloud brightness colour opacity,implemented,
+environment,Solar radiation,not collected,missing in real mode,Lighting and vegetation change rate,manual only,Current schema only has sunshine_duration
+environment,Temperature,Open-Meteo temperature_2m / A01,0-1 existing normalisation,Environment colour and warm/cold flower balance,implemented,Warm/cold variants reuse existing flower sprite with tint
+environment,Precipitation,Open-Meteo precipitation,1-exp(-mm/2),Rain effects,implemented,
+environment,Precipitation history,Daily sum from hourly precipitation,clip(1-days_without_rain/7),Water availability,implemented,
+environment,Wind speed,Open-Meteo wind_speed_10m,clip(km_h/60),Vegetation sway and cloud drift,implemented,Wind direction is not mapped
+environment,Time of day,A06 clock/day proxy,0 night 1 day,Day-night background and lighting,implemented,
+recovery,Sleep duration,Existing G02,0-1 existing normalisation,Recovery component weight 0.4,implemented,No separate visual mapping
+recovery,Sleep continuity,main_sleep_duration_minutes and awake_duration_minutes,asleep/(asleep+awake),Recovery component weight 0.3,implemented when awake data exists,Missing awake remains unavailable
+recovery,Sleep regularity,Existing G03,1-G03,Recovery component weight 0.3,implemented,
+recovery,Recovery Index,Composite,weighted available components renormalised,Vegetation size and change rate,implemented,Threshold 0.7 is design configuration
+activity,Active calories,daily_activity.active_kcal,chronological robust median/MAD logistic,Activity component weight 0.4,implemented,No separate visual mapping
+activity,Steps,daily_activity.steps,chronological robust median/MAD logistic,Activity component weight 0.2,implemented,No separate visual mapping
+activity,Activity duration,daily_activity.activity_minutes,chronological robust median/MAD logistic,Activity component weight 0.2,implemented,One observed NULL stays missing
+activity,Activity count,daily_activity.activity_count,chronological robust median/MAD logistic,Activity component weight 0.1,implemented,Mi Fitness app-page count semantics
+activity,Distance,daily_activity.distance_m,chronological robust median/MAD logistic,Activity component weight 0.1,implemented,
+activity,Activity Index,Composite,weighted available components renormalised,Vegetation density and change rate,implemented,Threshold 0.7 is design configuration
+lifecycle,Recovery and Activity history,State Engine,5-day peak and 14 valid-day death rules,Vegetation growth decline death revival,implemented,Missing days do not count as failure
+heart,Heart rate,heart_rate_30min_causal_mean_bpm,clip((bpm-40)/140),Steam and bubbles,implemented,Disabled when water is dry
+interaction,Microphone / Touchscreen / IMU / Hall,existing acquisition retained,no visual decision,Active interaction,TBD,Old acoustic ripple/sway mappings disabled

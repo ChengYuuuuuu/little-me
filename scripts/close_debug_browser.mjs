@@ -1,0 +1,1 @@
+const port=Number(process.argv[2]),version=await fetch(`http://127.0.0.1:${port}/json/version`).then(r=>r.json()),ws=new WebSocket(version.webSocketDebuggerUrl);await new Promise((ok,fail)=>{ws.onopen=ok;ws.onerror=fail});ws.send(JSON.stringify({id:1,method:'Browser.close'}));await new Promise(r=>setTimeout(r,300));

@@ -66,13 +66,27 @@ def _range(db: sqlite3.Connection, today: date) -> tuple[str, str]:
     return start.isoformat(), today.isoformat()
 
 
+def _activity_range(db: sqlite3.Connection, today: date) -> tuple[str, str]:
+    latest = db.execute("SELECT MAX(activity_date) FROM daily_activity").fetchone()[0]
+    if latest:
+        start = min(today, date.fromisoformat(latest)) - timedelta(days=2)
+    else:
+        epochs = [
+            db.execute("SELECT MIN(raw_timestamp) FROM heart_rate").fetchone()[0],
+            db.execute("SELECT MIN(raw_start_timestamp) FROM sleep_sessions").fetchone()[0],
+        ]
+        earliest = min((value for value in epochs if value is not None), default=None)
+        start = datetime.fromtimestamp(int(earliest), CN).date() if earliest else today - timedelta(days=29)
+    return start.isoformat(), today.isoformat()
+
+
 def last_successful_sync(db_path: Path | str = DEFAULT_DB) -> datetime | None:
     """Return the newest successful row update, or None before the first sync."""
     db = connect(db_path)
     try:
         values = [
             db.execute(f"SELECT MAX(synced_at_utc) FROM {table}").fetchone()[0]
-            for table in ("heart_rate", "sleep_sessions", "sleep_stages")
+            for table in ("heart_rate", "sleep_sessions", "sleep_stages", "daily_activity")
         ]
     finally:
         db.close()
@@ -119,15 +133,47 @@ def sync_health(db_path: Path | str = DEFAULT_DB, *, today: date | None = None) 
     today = today or datetime.now(CN).date()
     db = connect(db_path)
     start, end = _range(db, today)
+    activity_start, _ = _activity_range(db, today)
     session = load_session_from_keyring()
     client = MiFit(session)
     synced_at = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
-    counts = {"heart_rate": 0, "sleep_sessions": 0, "sleep_stages": 0}
+    counts = {"heart_rate": 0, "sleep_sessions": 0, "sleep_stages": 0, "daily_activity": 0}
     try:
         heart = merge_chunks(list(client.read_chunks("heart_rate", start, end, size="week")))
         sleep = client.sleep(start, end)
+        steps = merge_chunks(list(client.read_chunks("steps", activity_start, end, size="month")))
+        activity = merge_chunks(list(client.read_chunks("activity_daily", activity_start, end, size="month")))
         raw_stages = _raw_stage_rows(sleep)
+        steps_by_date = {str(record.date): record for record in steps.records}
+        activity_by_date = {str(record.date): record for record in activity.records}
         with transaction(db):
+            for activity_date in sorted(set(steps_by_date) | set(activity_by_date)):
+                step = steps_by_date.get(activity_date)
+                active = activity_by_date.get(activity_date)
+                cur = db.execute(
+                    """INSERT INTO daily_activity
+                       (source,activity_date,raw_timestamp,steps,distance_m,step_calories,
+                        activity_count,activity_minutes,active_kcal,synced_at_utc)
+                       VALUES(?,?,?,?,?,?,?,?,?,?)
+                       ON CONFLICT(source,activity_date) DO UPDATE SET
+                        raw_timestamp=COALESCE(excluded.raw_timestamp,daily_activity.raw_timestamp),
+                        steps=COALESCE(excluded.steps,daily_activity.steps),
+                        distance_m=COALESCE(excluded.distance_m,daily_activity.distance_m),
+                        step_calories=COALESCE(excluded.step_calories,daily_activity.step_calories),
+                        activity_count=COALESCE(excluded.activity_count,daily_activity.activity_count),
+                        activity_minutes=COALESCE(excluded.activity_minutes,daily_activity.activity_minutes),
+                        active_kcal=COALESCE(excluded.active_kcal,daily_activity.active_kcal),
+                        synced_at_utc=excluded.synced_at_utc""",
+                    (
+                        SOURCE, activity_date,
+                        getattr(step, "epoch_s", None) or getattr(active, "epoch_s", None),
+                        getattr(step, "steps", None), getattr(step, "distance_m", None),
+                        getattr(step, "step_calories", None), getattr(active, "activity_count", None),
+                        getattr(active, "activity_min", None), getattr(active, "active_kcal", None), synced_at,
+                    ),
+                )
+                counts["daily_activity"] += cur.rowcount
+
             for point in heart.records:
                 cur = db.execute(
                     """INSERT INTO heart_rate

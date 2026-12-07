@@ -1,13 +1,9 @@
 dependencies:
-  espressif/esp_codec_dev:
-    component_hash: 3a1df01ee46d64c55155341bb6f4834db33db7dbd9b637e476e1eab64d01295a
-    dependencies:
-    - name: idf
-      require: private
-      version: '>=4.0'
+  esp_codec_dev:
+    dependencies: []
     source:
-      registry_url: https://components.espressif.com/
-      type: service
+      path: C:\Users\Ponti\Desktop\IoT\little_me\sensors\esp32\components\esp_codec_dev
+      type: local
     version: 1.4.0
   idf:
     source:
@@ -15,6 +11,7 @@ dependencies:
     version: 5.5.5
 direct_dependencies:
 - espressif/esp_codec_dev
-manifest_hash: 72d58f6f9a97c4c08296c21b569ebe984f92372d0d4057a7814c5a6f6e3e4560
+- idf
+manifest_hash: b519800e24a52af04be6045f9868a76922100540cf9515bbe10bccfaa014fa55
 target: esp32c6
 version: 2.0.0

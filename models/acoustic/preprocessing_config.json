@@ -1,0 +1,7 @@
+{
+  "preprocessing": "raw",
+  "window_seconds": 2.0,
+  "stride_seconds": 1.0,
+  "sample_rate": 16000,
+  "confidence_threshold": 0.6126944444444444
+}

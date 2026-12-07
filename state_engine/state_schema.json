@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"Digital Bonsai State v1","type":"object","required":["schema_version","timestamp_utc","growth","appearance","structure","fusion"],"properties":{"schema_version":{"const":"1.0"},"growth":{"type":"object"},"appearance":{"type":"object"},"structure":{"type":"object"},"fusion":{"type":"object"}}}

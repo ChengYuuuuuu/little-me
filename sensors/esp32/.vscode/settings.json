@@ -13,6 +13,6 @@
     "--query-driver=**",
     "--compile-commands-dir=c:\\Users\\Ponti\\Desktop\\IoT\\little_me\\sensors\\esp32\\build"
   ],
-  "idf.portWin": "COM3",
-  "idf.flashType": "JTAG"
+  "idf.flashType": "JTAG",
+  "idf.port": "COM3"
 }
