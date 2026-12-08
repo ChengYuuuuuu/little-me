@@ -1,0 +1,26 @@
+{
+  "name": "local_adapted",
+  "samples": 507,
+  "mae": {
+    "calories": 155.68792724609375,
+    "mass": 121.4317398071289,
+    "fat": 9.669708251953125,
+    "carbohydrates": 12.943285942077637,
+    "protein": 13.260705947875977
+  },
+  "rmse_calories": 203.9084014892578,
+  "normalized_mae_calories": 0.6094246506690979,
+  "r2": {
+    "calories": 0.07516056299209595,
+    "mass": -0.013273477554321289,
+    "fat": 0.047330260276794434,
+    "carbohydrates": 0.07717621326446533,
+    "protein": 0.04529446363449097
+  },
+  "inference_latency_ms_mean": 315.6462950108107,
+  "latency_device": "cpu",
+  "latency_samples": 20,
+  "model_size_bytes": 106962879,
+  "process_peak_rss_bytes": 933904384,
+  "mean_calorie_baseline_mae": 168.57833862304688
+}

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-set(EXTRA_COMPONENT_DIRS
-    "${CMAKE_CURRENT_LIST_DIR}/../../.vendor/waveshare-board/01_Arduino_Libraries/lvgl9/lvgl")
+set(COMPONENTS main)
+set(IDF_TARGET esp32s3)
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
-project(digital_bonsai_audio)
+project(little_me_s3_display)

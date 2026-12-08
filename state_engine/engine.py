@@ -86,5 +86,9 @@ class HistoricalReplay:
                 for k in ["A01","A02","A03","A04","A05","A06","G05","G06","G07"]: quality[k]=0
                 if ts<pd.Timestamp("2026-11-21T20:57:56Z"):
                     for k in ["G02","G03","A09"]: quality[k]=0
-            state=engine.apply(ts.isoformat(),features,quality,model,personalised,commit=(ts.hour==23)); states.append(state)
+            # Advance once on the first available record of each day. The lifecycle
+            # guards against duplicate dates, so replay no longer depends on an
+            # exact 23:00 sample being present in the historical time series.
+            engine.ecosystem.advance(str(ts)[:10],features.get("recovery_index"),features.get("activity_index"),features.get("solar_radiation_normalised"))
+            state=engine.apply(ts.isoformat(),features,quality,model,personalised,commit=False); states.append(state)
         return states

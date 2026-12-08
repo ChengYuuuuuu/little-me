@@ -5,8 +5,6 @@
 - `/` default Canvas 2D sprite renderer
 - `/studio` Landscape Editor
 - `/device` fixed 480×480 Canvas 2D renderer and JPEG frame upload
-- `/legacy-pond-3d` retained Three.js pond
-- `/legacy-tree` retained Three.js tree
 
 ## Editing
 

@@ -1,4 +1,5 @@
 .venv/
+.venv-food/
 __pycache__/
 .pytest_cache/
 *.pyc
@@ -6,11 +7,13 @@ data/.weather_cache*
 data/health_sync.log*
 data/bonsai.db*
 outputs/*.png
+outputs/device_metrics_*.csv
 .vendor/
 .research/
 .test-tmp/
 sensors/esp32/build/
 sensors/esp32/sdkconfig
+sensors/esp32/main/device_display_config.h
 # Controlled raw audio is private, local-only experimental data.
 data/acoustic/recordings/
 data/acoustic/pilot/
@@ -20,6 +23,11 @@ data/acoustic/labels/
 data/acoustic/features/
 analysis/acoustic_ml/audio_examples/
 models/acoustic/*.joblib
+models/nutriconsistnet/reference/*.pt
+models/nutriconsistnet/reference/*.npy
+models/nutriconsistnet/local/
+data/nutrition5k/imagery/
+outputs/nutriconsistnet_eval/
 data/state_inputs/
 data/runtime_state/
 visualisation/node_modules/

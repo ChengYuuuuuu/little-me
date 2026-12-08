@@ -19,3 +19,9 @@ comes from the repository-local Waveshare vendor checkout.
 The upstream Waveshare repository does not specify a repository-wide license;
 the copied files therefore remain subject to their individual notices and are
 recorded here for traceability rather than relicensed by this project.
+# Local pet rendering architecture
+
+The state-message/local-animation split was informed by Mochi Desk Robot,
+esp32-s3-tamagotchi, and esp32-pet-tamagotchi. No source or assets were copied;
+Little Me retains its Waveshare 1.85B BSP, original sprites, and existing code.
+

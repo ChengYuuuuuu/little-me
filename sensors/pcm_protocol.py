@@ -7,7 +7,7 @@ import zlib
 
 MAGIC = b"DBPC"
 VERSION = 1
-START, AUDIO, STOP, STATUS = 1, 2, 3, 4
+START, AUDIO, STOP, STATUS, DIAGNOSTIC = 1, 2, 3, 4, 5
 HEADER = struct.Struct("<4sBBHIIQQHHI")
 CRC = struct.Struct("<I")
 METADATA = struct.Struct("<IHHIIIIB3x")

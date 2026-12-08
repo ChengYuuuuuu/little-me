@@ -13,5 +13,24 @@
     "--compile-commands-dir=c:\\Users\\Ponti\\Desktop\\IoT\\little_me\\build"
   ],
   "cmake.sourceDirectory": "C:/Users/Ponti/Desktop/IoT/little_me/sensors/esp32",
-  "idf.portWin": "COM3"
+  "idf.port": "COM3",
+  "idf.flashType": "UART"
+  ,"files.watcherExclude": {
+    "**/data/nutrition5k/**": true,
+    "**/sensors/esp32/build/**": true,
+    "**/sensors/esp32/managed_components/**": true,
+    "**/.vendor/**": true,
+    "**/models/**": true,
+    "**/outputs/**": true,
+    "**/visualisation/dist/**": true
+  },
+  "search.exclude": {
+    "data/nutrition5k": true,
+    "sensors/esp32/build": true,
+    "sensors/esp32/managed_components": true,
+    ".vendor": true,
+    "models": true,
+    "outputs": true,
+    "visualisation/dist": true
+  }
 }
